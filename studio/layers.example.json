@@ -1,0 +1,7 @@
+{
+  "walls": ["A-WALL*"],
+  "doors": ["A-DOOR*"],
+  "windows": ["A-GLAZ*", "A-WIND*"],
+  "rooms": ["A-AREA-IDEN*", "A-ROOM*"],
+  "ignore": ["A-ANNO*", "A-DIMS*", "A-FURN*", "A-GRID*", "A-FLOR-PATT*"]
+}

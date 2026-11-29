@@ -1,0 +1,59 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__sketchup__status",
+      "mcp__sketchup__model_info",
+      "mcp__sketchup__list_entities",
+      "mcp__sketchup__list_tags",
+      "mcp__sketchup__list_materials",
+      "mcp__sketchup__get_plan",
+      "mcp__sketchup__capture_view",
+      "mcp__sketchup__job_status",
+      "mcp__sketchup__plan_from_dxf",
+      "mcp__sketchup__preview_plan",
+      "mcp__sketchup__write_plan_dxf",
+      "mcp__sketchup__revit_batches",
+      "mcp__sketchup__build_from_autocad",
+      "mcp__sketchup__build_plan",
+      "mcp__sketchup__add_wall",
+      "mcp__sketchup__add_opening",
+      "mcp__sketchup__move_opening",
+      "mcp__sketchup__set_wall_height",
+      "mcp__sketchup__add_slab",
+      "mcp__sketchup__set_slab",
+      "mcp__sketchup__add_roof",
+      "mcp__sketchup__add_terrain",
+      "mcp__sketchup__set_material",
+      "mcp__sketchup__create_scene",
+      "mcp__sketchup__auto_scenes",
+      "mcp__sketchup__axonometric_scenes",
+      "mcp__sketchup__export_scene_images",
+      "mcp__sketchup__export_drawings",
+      "mcp__sketchup__export_model",
+      "mcp__sketchup__library_prepare",
+      "mcp__sketchup__undo",
+      "mcp__sketchup__job_cancel",
+      "Bash(bash scripts/doctor.sh:*)",
+      "Bash(bash scripts/install.sh --check:*)",
+      "Bash(scripts/dxf:*)",
+      "Bash(bash scripts/dxf:*)"
+    ],
+    "ask": [
+      "mcp__sketchup__reset_plomada",
+      "mcp__sketchup__execute_ruby"
+    ]
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/scripts/doctor.sh\" --brief",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}

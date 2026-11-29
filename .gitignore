@@ -1,0 +1,18 @@
+# Client work and personal setup stay on this machine
+projects/*
+!projects/README.md
+studio/profile.md
+studio/lessons.md
+studio/layers.json
+studio/install.json
+
+# Plomada build output
+plomada/.venv/
+plomada/dist/
+__pycache__/
+*.pyc
+
+# SketchUp and OS clutter
+*.skb
+*~.skp
+.DS_Store

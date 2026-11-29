@@ -1,0 +1,83 @@
+{
+  "date": "2026-10-08T09:13:19",
+  "machine": {
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.12.13",
+    "cpu_count": 24,
+    "ram_gb": 31.1,
+    "cpu": "AMD Ryzen 9 9900X 12-Core Processor",
+    "gpu": "AMD Radeon(TM) Graphics / NVIDIA GeForce RTX 3060",
+    "sketchup": "25.0.571",
+    "ruby": "3.2.2"
+  },
+  "plomada": {
+    "server": "0.1.1",
+    "bridge": "0.1.1",
+    "capabilities": {
+      "pro": true,
+      "entities_build": true,
+      "pbr": true,
+      "fbx_export": true
+    }
+  },
+  "method": "wall clock at an MCP stdio client; nearest-rank percentiles",
+  "build_from_autocad_s": {
+    "n": 5,
+    "p50": 0.91,
+    "p95": 0.94,
+    "min": 0.9,
+    "max": 0.94,
+    "mean": 0.91
+  },
+  "build_max_step_ms": 33.3,
+  "model_info_ms": {
+    "n": 200,
+    "p50": 31.12,
+    "p95": 32.54,
+    "min": 17.3,
+    "max": 47.26,
+    "mean": 31.25
+  },
+  "max_tick_ms": 34.05,
+  "max_tick_what": "prepare build_plan, build_plan step 1",
+  "capture_view_ms": {
+    "n": 10,
+    "p50": 100.3,
+    "p95": 181.7,
+    "min": 84.04,
+    "max": 181.7,
+    "mean": 111.51
+  },
+  "capture_view_bytes_max": 71611,
+  "capture_tick_ms": 150.16,
+  "capture_tick_what": "read capture_view",
+  "tool_count": 26,
+  "targets": {
+    "model_info_p50_ms": {
+      "target": 60.0,
+      "measured": 31.12,
+      "pass": true
+    },
+    "model_info_p95_ms": {
+      "target": 150.0,
+      "measured": 32.54,
+      "pass": true
+    },
+    "capture_view_max_ms": {
+      "target": 400.0,
+      "measured": 181.7,
+      "pass": true
+    },
+    "build_from_autocad_max_s": {
+      "target": 3.0,
+      "measured": 0.94,
+      "pass": true
+    },
+    "max_tick_ms": {
+      "target": 100.0,
+      "measured": 34.05,
+      "pass": true
+    }
+  },
+  "passed": true
+}

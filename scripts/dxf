@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Drawing helpers, run on Plomada's Python environment.
+#   scripts/dxf info <file.dxf>
+#   scripts/dxf clusters <file.dxf>
+#   scripts/dxf render <file.dxf> <out.png> [--bbox x1 y1 x2 y2] [--layers A,B] [--no-text] [--width 2000]
+#   scripts/dxf crop <in.dxf> <out.dxf> --bbox x1 y1 x2 y2 [--origin X Y | --to-origin]
+set -euo pipefail
+KIT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+for py in "$KIT/plomada/.venv/bin/python" "$KIT/plomada/.venv/Scripts/python.exe"; do
+  if [ -x "$py" ]; then exec "$py" -I "$KIT/scripts/dxf_tools.py" "$@"; fi
+done
+echo "error: Plomada's Python environment isn't installed yet. Type 'onboard' in Claude, or run: bash scripts/install.sh" >&2
+exit 3
