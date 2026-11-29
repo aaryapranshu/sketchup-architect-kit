@@ -170,11 +170,13 @@ open(sys.argv[-1], "w").write(json.dumps(data, indent=1) + "\n")' \
 fi
 ok "studio/install.json"
 
+[ "${SAK_FROM_BOOTSTRAP:-}" = 1 ] && exit 0
 cat <<EOF
 
-Installed. Three restarts, then you're in:
-  1. SketchUp: quit it completely (Cmd+Q) and open it again. Extensions > Plomada should be there.
-  2. Claude Code: quit it and start it again in this folder ($KIT),
-     so it loads the new 'sketchup' tools.
+Installed. Next:
+  1. Open SketchUp (if it was open, quit it with Cmd+Q and open it again). Extensions > Plomada should be there.
+  2. Start Claude in this folder: $KIT
+     (Claude desktop app: Code > Local > choose this folder. Or Terminal: cd "$KIT" && claude)
+     If Claude was already running, quit and reopen it so it loads the 'sketchup' tools.
   3. Type: onboard   (it picks up where it stopped)
 EOF

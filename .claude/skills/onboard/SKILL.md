@@ -48,16 +48,24 @@ they'll need nearby: SketchUp Pro 2025 or 2026 installed, and **one real project
 
 ## 2. Restarts (the session ends here)
 
-New MCP tools only load when Claude Code starts. Tell the user exactly this, as a numbered list:
+New MCP tools only load when Claude starts. Tell the user exactly this, as a numbered list:
 
-1. Quit SketchUp completely (Cmd+Q on Mac) and open it again with a **new, empty model**.
+1. Quit SketchUp completely (Cmd+Q on Mac, close every window on Windows) and open it again with a
+   **new, empty model**.
 2. Check the menu **Extensions > Plomada** is there. If SketchUp asks whether to load an extension
    it can't identify, allow Plomada. If the menu is missing, open Extensions > Extension Manager,
    find Plomada and enable it.
-3. In this terminal, type `/exit`, then start `claude` again in this same folder.
+3. Restart Claude in this same folder:
+   - **Claude desktop app:** quit the app completely (menu bar / system tray > Quit, not just close
+     the window), reopen it, Code > Local > this folder.
+   - **Terminal:** type `/exit`, then run `claude` again in this folder.
 4. Type **onboard**. Setup continues from here.
 
 Stop and wait. Do nothing else in this session.
+
+**If the tools are still missing after a restart in the desktop app,** the app may not be loading
+user-level MCP servers (its docs don't promise it). Use the terminal instead: open PowerShell or
+Terminal, `cd` to this folder, run `claude`, type onboard. Note in the profile which one works.
 
 ## 3. Verify
 

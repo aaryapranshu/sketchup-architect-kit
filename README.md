@@ -7,15 +7,33 @@ the millimetre. It also cleans up models you already have, and exports scenes an
 You stay the architect. It asks before it builds, shows you every step, and learns your office's
 standards as you correct it.
 
-```
-git clone https://github.com/aaryapranshu/sketchup-architect-kit.git
-cd sketchup-architect-kit
-claude
-> onboard
+## Setup: one command, then "onboard"
+
+SketchUp Pro must be installed and opened once. Then paste one line:
+
+**Windows:** open PowerShell (Start menu, type "PowerShell"; no admin needed) and paste:
+
+```powershell
+irm https://raw.githubusercontent.com/aaryapranshu/sketchup-architect-kit/main/bootstrap.ps1 | iex
 ```
 
-That's the whole setup. Onboarding installs everything, tests it, asks about your standards, and
-then builds one of your own drawings with you, so you see how accurate it is before you rely on it.
+**Mac:** open Terminal and paste:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/aaryapranshu/sketchup-architect-kit/main/bootstrap.sh | bash
+```
+
+It installs what's missing (Git on Windows, uv, Claude Code), downloads the kit to your home folder,
+puts Plomada into SketchUp and connects it to Claude. Then:
+
+1. Reopen SketchUp. **Extensions > Plomada** appears.
+2. Open the **Claude desktop app > Code > Local**, pick the `sketchup-architect-kit` folder in your
+   home folder (the setup copies its path to your clipboard). Or in a terminal: `cd ~/sketchup-architect-kit` and `claude`.
+3. Type **onboard**.
+
+Onboarding tests the connection with a sample house, asks about your office standards, then builds
+one of your own drawings with you, so you see how accurate it is before you rely on it. Running the
+setup command again updates the kit and repairs the install.
 
 ## What you need
 

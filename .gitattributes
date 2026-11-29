@@ -1,0 +1,12 @@
+# Bash scripts must keep LF line endings, even when Git for Windows checks them out
+# (a CRLF bash script fails with "$'\r': command not found").
+* text=auto eol=lf
+*.ps1 text eol=crlf
+scripts/dxf text eol=lf
+*.png binary
+*.jpg binary
+*.gif binary
+*.skp binary
+*.rbz binary
+*.dxf binary
+*.dwg binary
