@@ -88,12 +88,6 @@ fi
 if [ -f "$TOKEN" ]; then ok "bridge token present"
 elif [ ${#FAILS[@]} -eq 0 ]; then warn "no bridge token yet: it appears the first time SketchUp loads the extension"; fi
 
-# studio -------------------------------------------------------------------------
-PROFILE="$KIT/studio/profile.md"
-if [ -f "$PROFILE" ] && grep -qi 'Setup status: *complete' "$PROFILE"; then ok "studio profile complete"
-elif [ -f "$PROFILE" ]; then warn "onboarding isn't finished: type 'onboard' in Claude"
-else warn "no studio profile yet: type 'onboard' in Claude"; fi
-
 # summary ------------------------------------------------------------------------
 if [ $BRIEF -eq 1 ]; then
   if [ ! -f "$KIT/studio/install.json" ] && [ ${#FAILS[@]} -gt 0 ]; then
@@ -104,7 +98,7 @@ if [ $BRIEF -eq 1 ]; then
     extra=""; [ ${#NOTES[@]} -gt 0 ] && extra=" Note: ${NOTES[0]}."
     echo "SketchUp kit: ready. SketchUp $YEAR is open, Plomada $VERSION is listening.$extra"
   else
-    echo "SketchUp kit: installed. ${NOTES[0]:-}."
+    echo "SketchUp kit: installed. ${NOTES[0]:-SketchUp is closed: open it before modelling}. Check the connection with scripts/check."
   fi
   exit 0
 fi

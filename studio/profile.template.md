@@ -1,11 +1,10 @@
 # Studio profile
 
-Setup status: not started
 Last updated:
 
-<!-- Setup status moves: not started → installed → verified → interviewed → complete.
-     Claude reads this file at the start of every session. Everything here is a fallback:
-     the drawings always win. -->
+<!-- This office's standards. Claude reads this at the start of every session and fills it in as you
+     work: when the drawings don't give a number, it asks you and offers to save the answer here.
+     Everything here is a fallback: the drawings always win. -->
 
 ## Who and what
 
@@ -52,11 +51,8 @@ Last updated:
 
 ## Visual standard
 
-<!-- 4–5 lines from their "done right" model: materials, level of detail, component use, tag structure -->
+<!-- what a finished model looks like here: materials, level of detail, components, tag structure -->
 
-## Calibration
+## Notes
 
-- Sample drawing:
-- Right first time:
-- Corrections needed:
-- Limits found for this office's drawings:
+<!-- quirks of this office's drawings and preferences that don't fit above -->

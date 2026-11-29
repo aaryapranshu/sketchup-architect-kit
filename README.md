@@ -7,41 +7,39 @@ the millimetre. It also cleans up models you already have, and exports scenes an
 You stay the architect. It asks before it builds, shows you every step, and learns your office's
 standards as you correct it.
 
-## Setup: one command, then "onboard"
-
-SketchUp Pro must be installed and opened once. Then paste one line:
-
-**Windows:** open PowerShell (Start menu, type "PowerShell"; no admin needed) and paste:
-
-```powershell
-irm https://raw.githubusercontent.com/aaryapranshu/sketchup-architect-kit/main/bootstrap.ps1 | iex
-```
-
-**Mac:** open Terminal and paste:
-
-```bash
-curl -fsSL https://raw.githubusercontent.com/aaryapranshu/sketchup-architect-kit/main/bootstrap.sh | bash
-```
-
-It installs what's missing (Git on Windows, uv, Claude Code), downloads the kit to your home folder,
-puts Plomada into SketchUp and connects it to Claude. Then:
-
-1. Reopen SketchUp. **Extensions > Plomada** appears.
-2. Open the **Claude desktop app > Code > Local**, pick the `sketchup-architect-kit` folder in your
-   home folder (the setup copies its path to your clipboard). Or in a terminal: `cd ~/sketchup-architect-kit` and `claude`.
-3. Type **onboard**.
-
-Onboarding tests the connection with a sample house, asks about your office standards, then builds
-one of your own drawings with you, so you see how accurate it is before you rely on it. Running the
-setup command again updates the kit and repairs the install.
-
 ## What you need
 
-- **SketchUp Pro 2025 or 2026** (Mac or Windows). Pro, not Free or Go. The free trial works.
-- **Claude Code** (the `claude` command), signed in.
-- About **1 GB of free disk** for the kit, plus room for your exports.
-- For the calibration step: one real project's **floor plan (DWG or DXF)**, its **section** and an
-  **elevation** (PDF or image), and a screenshot of a SketchUp model you consider well made.
+- **SketchUp Pro 2025 or 2026**, opened once and signed in. Pro, not Free or Go. The trial works.
+- **The Claude desktop app** (claude.ai/download) on a **paid plan**: Pro, Max, Team or Enterprise.
+  The free plan doesn't include Claude Code.
+- About **1 GB of free disk**, plus room for your exports.
+
+## Setup: Claude does it
+
+1. Open the Claude desktop app > **Code** > **Local**, and pick any folder (your user folder is fine).
+2. Paste the message for your computer and send it.
+
+   **Windows:**
+
+   > Set up the SketchUp Architect Kit on this computer. Run this in PowerShell, allowing up to 10 minutes: `irm https://raw.githubusercontent.com/aaryapranshu/sketchup-architect-kit/main/bootstrap.ps1 | iex` Then follow the next steps it prints and check the SketchUp connection for me.
+
+   **Mac:**
+
+   > Set up the SketchUp Architect Kit on this computer. Run this in the terminal, allowing up to 10 minutes: `curl -fsSL https://raw.githubusercontent.com/aaryapranshu/sketchup-architect-kit/main/bootstrap.sh | bash` Then follow the next steps it prints and check the SketchUp connection for me.
+
+3. Click **Allow** when Claude asks to run it (and **Yes** if Windows asks to install Git).
+   Claude installs everything: Git, Python tools, Claude Code's command line, the kit,
+   and Plomada inside SketchUp.
+4. When Claude asks: open SketchUp, **allow the Plomada extension** if SketchUp asks, and say "done".
+   Claude checks the connection and tells you it's working.
+5. Open a **new chat in the `sketchup-architect-kit` folder** (Code > Local > that folder; Claude
+   copies its path to your clipboard). That's where you work from now on. The SketchUp tools load in
+   new chats.
+
+Type **onboard** in that folder any time. It checks the connection (and repairs the install if
+needed) and shows how to use the kit. It doesn't build or change anything.
+
+Prefer to run the setup yourself? Paste the same command into PowerShell or Terminal.
 
 ## What it does
 
@@ -88,22 +86,26 @@ CLAUDE.md                 the operating rules Claude follows in this folder
 .claude/skills/           onboard · build · refine · check
 .claude/settings.json     pre-approved safe tools, and a health check at session start
 plomada/                  Plomada, the SketchUp MCP server and extension (MIT, vendored)
-scripts/                  install.sh (Mac) · install.ps1 (Windows) · doctor.sh · dxf tools · update-plomada.sh
-studio/                   your profile, lessons and layer mapping (created during onboarding)
+bootstrap.ps1 / .sh       the one-command setup Claude runs for you
+scripts/                  install.sh (Mac) · install.ps1 (Windows) · check (connection) · doctor.sh · dxf tools · update-plomada.sh
+studio/                   your standards, lessons and layer mapping (filled in as you work)
 projects/                 your projects: drawings in, models and exports out (never committed)
 docs/prompt-cookbook.md   prompts that work
 ```
 
 **Plomada** does the heavy lifting: it turns plans into exact SketchUp geometry. It's by Mats2208
 ([plomada-sketchup-mcp](https://github.com/Mats2208/plomada-sketchup-mcp), MIT). This kit adds the
-installer, the drawing tools, the accuracy rules, the onboarding and the Refine workflow. Details
+setup, the connection check, the drawing tools, the accuracy rules and the Refine workflow. Details
 in [THIRD_PARTY.md](THIRD_PARTY.md).
 
 ## If something breaks
 
-```
-bash scripts/doctor.sh
+Type **onboard** in the kit folder: Claude checks the connection, repairs the install if needed,
+and tells you what to do on the SketchUp side. By hand:
+
+```bash
+scripts/check            # is Claude connected to SketchUp? prints WORKING or what to fix
+bash scripts/doctor.sh   # checks every part of the install
 ```
 
-It checks every part and says how to fix what's wrong. Or type **onboard** and choose repair.
-On Windows, use `powershell -ExecutionPolicy Bypass -File scripts\install.ps1` to reinstall.
+Running the setup command again also updates the kit and repairs the install.

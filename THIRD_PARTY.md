@@ -13,4 +13,4 @@
     README still links to them, so those images show as broken here.
 
 To update to a newer upstream version: `bash scripts/update-plomada.sh <tag-or-commit>`, then run
-the installer again and redo the smoke test (type `onboard` and pick repair).
+the installer again and check the connection (type `onboard`).

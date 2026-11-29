@@ -64,14 +64,16 @@ SAK_FROM_BOOTSTRAP=1 bash "$KIT/scripts/install.sh" || stop "The installer stopp
 printf '%s' "$KIT" | pbcopy 2>/dev/null || true
 cat <<EOF
 
-All set. The kit folder ($KIT) is copied to your clipboard.
+Installed. Next steps:
 
   1. Open SketchUp. If it was open, quit it (Cmd+Q) and open it again.
-     The menu Extensions > Plomada should be there.
-  2. Open the Claude desktop app > Code > Local, and choose the folder above
-     (Cmd+Shift+G in the folder picker, then paste). No desktop app? Download it from
-     claude.ai/download, or open a new Terminal window and run:  cd ~/sketchup-architect-kit && claude
-  3. Type:  onboard
+     If SketchUp asks whether to load an extension it can't identify, allow Plomada.
+  2. Once SketchUp is open, check the connection (prints WORKING, or what to fix):
+       $KIT/scripts/check
+  3. Start working in a NEW Claude chat in the kit folder: $KIT (copied to your clipboard).
+     Claude desktop app: Code > Local > choose that folder (Cmd+Shift+G, then paste).
+     Terminal: cd ~/sketchup-architect-kit && claude
+     The SketchUp tools load in new chats. Type "onboard" there any time to recheck.
 
 You need a paid Claude plan (Pro, Max, Team or Enterprise). The free plan doesn't include Claude Code.
 EOF

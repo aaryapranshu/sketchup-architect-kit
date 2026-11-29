@@ -6,13 +6,16 @@ the architect keeps every design decision.
 
 ## First thing, every session
 
-1. If `studio/profile.md` does not exist, or its `Setup status` is not `complete`, say so in one line
-   and tell the user to type **onboard**. Don't attempt modelling work before setup is done.
+1. The session starts with a one-line kit status (from `scripts/doctor.sh --brief`). If it says the
+   kit isn't installed or has problems, or the `mcp__sketchup__*` tools are missing from this chat,
+   run the `onboard` skill (it installs, checks the connection and explains usage).
 2. Read `studio/profile.md` (their standards: heights, thicknesses, layers, outputs) and
-   `studio/lessons.md` (corrections they've made before). These override every default below and in
-   the Plomada skill. Never make the same mistake a lesson records.
+   `studio/lessons.md` (corrections they've made before), when they exist. These override every
+   default below and in the Plomada skill. Never make the same mistake a lesson records. When you
+   need a standard the drawings don't give (a door head height, a wall thickness), ask, then offer to
+   save the answer to `studio/profile.md` (create it from `studio/profile.template.md`).
 3. Before the first SketchUp action, call `mcp__sketchup__status`. It must say `protocol 1` and
-   `capabilities.pro: true`. If it fails, run `bash scripts/doctor.sh` and fix what it reports.
+   `capabilities.pro: true`. If it fails, run `scripts/check` and work through what it prints.
 
 The `plomada` skill (installed to `~/.claude/skills/plomada`, source in `plomada/skill/`) is the
 authority on tool names, arguments, the plan format and refusals. Load it before any build or edit.

@@ -89,14 +89,15 @@
     try { Set-Clipboard -Value $Kit } catch { }
     Write-Host @"
 
-All set. The kit folder ($Kit) is copied to your clipboard.
+Installed. Next steps:
 
   1. Open SketchUp. If it was open, close it and open it again.
-     The menu Extensions > Plomada should be there.
-  2. Open the Claude desktop app > Code > Local, and choose the folder above
-     (paste it from the clipboard). No desktop app? Download it from claude.ai/download,
-     or open a new PowerShell window and run:  cd "$Kit"; claude
-  3. Type:  onboard
+     If SketchUp asks whether to load an extension it can't identify, allow Plomada.
+  2. Once SketchUp is open, check the connection (prints WORKING, or what to fix):
+       & "$Kit\plomada\.venv\Scripts\python.exe" -I "$Kit\scripts\check_connection.py"
+  3. Start working in a NEW Claude chat in the kit folder: $Kit (copied to your clipboard).
+     Claude desktop app: Code > Local > choose that folder. Terminal: cd "$Kit"; claude
+     The SketchUp tools load in new chats. Type "onboard" there any time to recheck.
 
 You need a paid Claude plan (Pro, Max, Team or Enterprise). The free plan doesn't include Claude Code.
 "@ -ForegroundColor Green

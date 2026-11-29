@@ -36,6 +36,8 @@
       "Bash(bash scripts/doctor.sh:*)",
       "Bash(bash scripts/install.sh --check:*)",
       "Bash(scripts/dxf:*)",
+      "Bash(scripts/check:*)",
+      "Bash(bash scripts/check:*)",
       "Bash(bash scripts/dxf:*)"
     ],
     "ask": [

@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Is Claude connected to SketchUp? Read-only; changes nothing.
+# Prints WORKING / NOT CONNECTED / NOT USABLE / NOT INSTALLED, with fixes. Exit 0 = working.
+set -euo pipefail
+KIT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+for py in "$KIT/plomada/.venv/bin/python" "$KIT/plomada/.venv/Scripts/python.exe"; do
+  if [ -x "$py" ]; then exec "$py" -I "$KIT/scripts/check_connection.py" "$@"; fi
+done
+echo "NOT INSTALLED: Plomada's bridge isn't built in this kit. Run the installer, or type 'onboard' in Claude."
+exit 3
